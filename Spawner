@@ -1,0 +1,28 @@
+-- === CONFIGURATION ===
+local autoSpawn = false  -- true = auto spawn test items, false = just load UI
+
+-- === LOAD LIBRARY ===
+local Spawner = loadstring(game:HttpGet(
+    "https://codeberg.org/GrowAFilipino/GrowAGarden/raw/branch/main/Spawner.lua"
+))()
+
+-- === ALWAYS LOAD DEFAULT UI ===
+Spawner.Load()
+
+-- === OPTIONAL AUTOSPAWN TEST (FOR DEVELOPERS) ===
+if autoSpawn then
+    print("[Spawner] AutoSpawn Enabled — spawning test items...")
+
+    -- Example developer methods
+    print("Available Pets:", table.concat(Spawner.GetPets(), ", "))
+    print("Available Seeds:", table.concat(Spawner.GetSeeds(), ", "))
+    print("Available Eggs:", table.concat(Spawner.GetEggs(), ", "))
+
+    -- Test spawns (edit or remove as needed)
+    Spawner.SpawnPet("Raccoon", 1, 2)
+    Spawner.SpawnSeed("Candy Blossom")
+    Spawner.SpawnEgg("Night Egg")
+    Spawner.Spin("Sunflower")
+else
+    print("[Spawner] AutoSpawn Disabled — UI loaded only.")
+end
